@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--hijau:#0f5132;--hijau-muda:#e8f1ec;--emas:#d9a520;--bg:#fbfbf8;--kartu:#fff;--teks:#17241d;--abu:#5f6f66;--garis:#e3e7e0;--merah:#b3261e;--wa:#1f9d55}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--teks);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.hide{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 64px}
+.top{max-width:1080px;margin:0 auto;padding:22px 20px 0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--abu)}
+.top b{color:var(--hijau)}
+
+/* beranda */
+.hero{max-width:1080px;margin:0 auto;padding:36px 20px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--hijau);background:var(--hijau-muda);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{margin:0 0 14px;font-size:clamp(32px,5.2vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.025em}
+.hero h1 span{color:var(--hijau)}
+.hero p{margin:0;color:var(--abu);font-size:17px;max-width:30em}
+.gambar{aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#dfeae3,#f3ecd3);border:1px solid var(--garis);display:flex;align-items:center;justify-content:center;color:var(--abu);font-size:14px}
+.gambar img{width:100%;height:100%;object-fit:cover;display:block}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 26px;font:600 16px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;background:var(--hijau);color:#fff;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:#0b3d26;transform:translateY(-1px)}
+.btn.sec{background:transparent;color:var(--hijau);border:1.5px solid var(--hijau)}
+.btn.sec:hover{background:var(--hijau-muda)}
+.btn.wa{background:var(--wa)}
+.btn.wa:hover{background:#17803f}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+.cta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.sisa{font-size:14px;color:var(--abu)}
+.sisa b{color:var(--hijau)}
+.tutup{margin-top:24px;background:#fff4d6;border-radius:14px;padding:12px 16px;font-weight:600}
+
+.info{max-width:1080px;margin:28px auto 0;padding:0 20px 48px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--kartu);border:1px solid var(--garis);border-radius:20px;padding:24px}
+.box h3{margin:0 0 4px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--abu);font-weight:600}
+.box .no{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:6px 0 2px}
+.box .no a{text-decoration:none}
+.box p{margin:0 0 14px;color:var(--abu);font-size:15px}
+.box .row{display:flex;flex-wrap:wrap;gap:10px}
+.box .btn{padding:11px 20px;font-size:15px}
+.foot{max-width:1080px;margin:0 auto;padding:0 20px 36px;font-size:13px;color:var(--abu)}
+
+/* form */
+.card{background:var(--kartu);border:1px solid var(--garis);border-radius:22px;padding:28px 24px}
+.card h2{margin:0 0 4px;font-size:26px;letter-spacing:-.015em;font-weight:800}
+.card .sub{margin:0 0 22px;color:var(--abu)}
+.f{margin-bottom:16px}
+.f label{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
+.f small{color:var(--abu)}
+input[type=text],input[type=email],input[type=tel],input[type=number]{width:100%;padding:13px 14px;border:1.5px solid var(--garis);border-radius:12px;font:16px 'Plus Jakarta Sans',system-ui,sans-serif;background:#fff;color:var(--teks);transition:border-color .15s}
+input:focus{border-color:var(--hijau)}
+.pilih{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 20px}
+.pilih label{position:relative;border:1.5px solid var(--garis);border-radius:14px;padding:14px;cursor:pointer;background:#fff;font-weight:600;transition:all .15s}
+.pilih label small{display:block;font-weight:400;color:var(--abu);font-size:13px}
+.pilih input{position:absolute;opacity:0}
+.pilih label:has(input:checked){border-color:var(--hijau);background:var(--hijau-muda)}
+.pilih label:has(input:focus-visible){outline:3px solid var(--emas);outline-offset:2px}
+.err{background:#fdecea;color:var(--merah);border-radius:12px;padding:11px 14px;margin:14px 0;font-weight:600}
+.note{background:#fff4d6;border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:15px}
+.ring{border:1px solid var(--garis);border-radius:14px;padding:4px 18px 16px;margin-bottom:16px;background:var(--bg)}
+.ring dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--abu);margin-top:12px;font-weight:600}
+.ring dd{margin:2px 0 0;font-weight:600}
+.ring ol{margin:2px 0 0;padding-left:22px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+/* selesai */
+.ok{width:52px;height:52px;border-radius:50%;background:var(--hijau-muda);color:var(--hijau);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px}
+.peserta{border:1px solid var(--garis);border-left:5px solid var(--hijau);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:#fff}
+.peserta b{font-size:17px}
+.grup{background:#eaf6ef;border:1px solid #bfe3cd;border-radius:16px;padding:18px;margin:20px 0}
+.grup h3{margin:0 0 6px;font-size:18px}
+.grup p{margin:0 0 12px;font-size:15px}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:24px}
+  .gambar{order:-1}
+  .info{grid-template-columns:1fr}
+  .card{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ BERANDA ============ -->
+<div id="v-home">
+  <div class="top"><b>SMP Muhammadiyah 5 Yogyakarta</b></div>
+  <section class="hero">
+    <div>
+      <span class="pill">TRYOUT SIAP TKA/TKAD SD</span>
+      <h1>Selamat Datang di <span>Pendaftaran Tryout</span> SIAP TKA/TKAD SD</h1>
+      <p>SMP Muhammadiyah 5 Yogyakarta</p>
+      <div class="cta" id="cta">
+        <button class="btn" id="btn-mulai" onclick="show('v-form')">Daftar Sekarang <span aria-hidden="true">→</span></button>
+        <span class="sisa" id="sisa"></span>
+      </div>
+      <div class="tutup hide" id="tutup"></div>
+    </div>
+    <div class="gambar" id="gambar">Tempat gambar</div>
+  </section>
+
+  <section class="info">
+    <div class="box">
+      <h3>Konsultasi dan Pendaftaran SPMB</h3>
+      <div class="no"><a href="tel:089688485555">0896-8848-5555</a></div>
+      <p>Admin</p>
+      <div class="row">
+        <a class="btn" href="https://wa.me/6289688485555" target="_blank" rel="noopener">Chat WhatsApp</a>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Lokasi Sekolah</h3>
+      <p>Buka petunjuk arah di Google Maps.</p>
+      <div class="row">
+        <a class="btn sec" id="map1" href="#" target="_blank" rel="noopener">Unit 1</a>
+        <a class="btn sec" id="map2" href="#" target="_blank" rel="noopener">Unit 2A</a>
+      </div>
+    </div>
+  </section>
+  <div class="foot">SMP Muhammadiyah 5 Yogyakarta</div>
+</div>
+
+<!-- ============ FORM ============ -->
+<div class="wrap hide" id="v-form">
+  <div class="card">
+    <h2>Formulir pendaftaran</h2>
+    <p class="sub">Isi data di bawah ini dengan benar.</p>
+    <div class="f"><label for="sd">Asal SD</label><input type="text" id="sd" autocomplete="off"></div>
+    <div class="pilih" role="radiogroup" aria-label="Jenis pendaftaran">
+      <label><input type="radio" name="jenis" value="Mandiri" checked onchange="ubahJenis()">Daftar Mandiri<small>Satu anak</small></label>
+      <label><input type="radio" name="jenis" value="Kolektif" onchange="ubahJenis()">Daftar Kolektif<small>Banyak anak dari satu SD</small></label>
+    </div>
+    <div class="f hide" id="f-jml"><label for="jml">Jumlah anak yang didaftarkan</label>
+      <input type="number" id="jml" min="1" inputmode="numeric" oninput="buatKotak()"></div>
+    <div id="kotak"><div class="f"><label for="n0">Nama peserta</label><input type="text" id="n0" class="nm"></div></div>
+    <div class="f"><label for="wa">Nomor WA <span id="lbl-wa">orang tua/wali</span></label>
+      <input type="tel" id="wa" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+    <div class="f"><label for="email">Email</label><input type="email" id="email">
+      <small>Kartu peserta dikirim ke email ini.</small></div>
+    <div id="err"></div>
+    <div class="acts">
+      <button class="btn" onclick="periksa()">Periksa Data</button>
+      <button class="btn sec" onclick="show('v-home')">Kembali</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ KONFIRMASI ============ -->
+<div class="wrap hide" id="v-konfirm">
+  <div class="card">
+    <h2>Periksa data pendaftaran</h2>
+    <p class="sub">Pastikan semua data sudah benar.</p>
+    <div class="note">Setelah dikirim, data tidak bisa diubah sendiri.</div>
+    <div class="ring" id="ringkas"></div>
+    <div id="err2"></div>
+    <div class="acts">
+      <button class="btn" id="btn-kirim" onclick="kirim()">Kirim Pendaftaran</button>
+      <button class="btn sec" onclick="show('v-form')">Ubah Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SELESAI ============ -->
+<div class="wrap hide" id="v-done">
+  <div class="card">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2>Pendaftaran berhasil</h2>
+    <p class="sub" id="kode"></p>
+    <div id="hasil"></div>
+    <p>Kartu peserta akan dikirim otomatis ke email yang didaftarkan dalam beberapa menit. Jika belum masuk, cek juga folder Spam.</p>
+    <div class="grup" id="grup">
+      <h3>Gabung grup WhatsApp Tryout</h3>
+      <p>Informasi jadwal dan pengumuman tryout disampaikan melalui grup WhatsApp. Silakan bergabung lewat tombol di bawah.</p>
+      <p class="hide" id="grup-kolektif"><b>Untuk pendaftar kolektif:</b> setelah bergabung, mohon undang juga orang tua/wali dari siswa lain yang Anda daftarkan agar mereka ikut menerima informasi.</p>
+      <a class="btn wa" id="btn-grup" href="#" target="_blank" rel="noopener">Gabung Grup WhatsApp</a>
+    </div>
+    <p style="font-size:14px;color:var(--abu)">Simpan atau tangkap layar halaman ini sebagai bukti pendaftaran.</p>
+    <button class="btn sec" onclick="ulang()">Daftar lagi</button>
+  </div>
+</div>
+
+<script>
+/* ===== GANTI NILAI DI BAWAH INI ===== */
+const API_URL = 'https://script.google.com/a/macros/guru.smp.belajar.id/s/AKfycby-CmDJH_jZOzRgfcmDj_wRJ2at9H_KgU8gjtvpP8vzotiR4-GwR1VuSpFLeEFo9VZt/exec';             // link Web app Apps Script (berakhiran /exec)
+const IMG_URL = 'https://lh3.googleusercontent.com/u/0/d/1v21kAkT_xdHSUf7577F4qRTPHNJ767Fm';           // gambar beranda
+const WA_GROUP_URL = 'https://chat.whatsapp.com/LDdS96u7nxM7WF7jOGS2AY?s=cl&p=a&iam=2';   // link undangan grup WhatsApp
+const MAPS_UNIT1 = 'https://maps.app.goo.gl/zE6vGXhhk4gFmBve6';   // link Google Maps Unit 1
+const MAPS_UNIT2A = 'https://maps.app.goo.gl/iwNhz8hq67UUJwNd9'; // link Google Maps Unit 2A
+/* ==================================== */
+
+/* Penghubung ke Apps Script lewat fetch (menggantikan google.script.run) */
+const google = { script: { get run() {
+  let ok = () => {}, fail = () => {};
+  const o = {
+    withSuccessHandler(f) { ok = f; return o; },
+    withFailureHandler(f) { fail = f; return o; },
+    getInfo() { fetch(API_URL + '?action=info').then(r => r.json()).then(ok).catch(fail); },
+    daftar(d) {
+      fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+        .then(r => r.json()).then(ok).catch(fail);
+    }
+  };
+  return o;
+} } };
+
+const belum = s => !s || s.indexOf('EDIT_') === 0;
+if (!belum(IMG_URL)) document.getElementById('gambar').innerHTML = '<img src="' + IMG_URL + '" alt="SMP Muhammadiyah 5 Yogyakarta">';
+[['map1', MAPS_UNIT1], ['map2', MAPS_UNIT2A]].forEach(([id, u]) => {
+  const a = document.getElementById(id);
+  if (belum(u)) a.classList.add('hide'); else a.href = u;
+});
+if (belum(WA_GROUP_URL)) document.getElementById('grup').classList.add('hide');
+else document.getElementById('btn-grup').href = WA_GROUP_URL;
+
+let info = {};
+function show(id){['v-home','v-form','v-konfirm','v-done'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+function jenis(){return document.querySelector('input[name=jenis]:checked').value}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function muatInfo(){
+  google.script.run.withSuccessHandler(i=>{
+    info=i;
+    const mulai=document.getElementById('btn-mulai'), tutup=document.getElementById('tutup'), sisa=document.getElementById('sisa');
+    if(i.status!=='buka'){
+      mulai.classList.add('hide'); sisa.innerHTML='';
+      tutup.textContent=i.pesan; tutup.classList.remove('hide');
+    } else {
+      mulai.classList.remove('hide'); tutup.classList.add('hide');
+      sisa.innerHTML='Sisa kursi: <b>'+i.sisa+'</b>';
+    }
+  }).getInfo();
+}
+muatInfo();
+
+function ulang(){
+  ['sd','wa','email','jml'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('.nm').forEach(e=>e.value='');
+  document.querySelector('input[name=jenis][value=Mandiri]').checked=true;
+  ubahJenis();
+  document.getElementById('err').innerHTML='';
+  muatInfo();
+  show('v-home');
+}
+
+function ubahJenis(){
+  const k=jenis()==='Kolektif';
+  document.getElementById('f-jml').classList.toggle('hide',!k);
+  document.getElementById('lbl-wa').textContent=k?'guru atau salah satu orang tua':'orang tua/wali';
+  document.getElementById('jml').value='';
+  buatKotak();
+}
+function buatKotak(){
+  let n=jenis()==='Kolektif'?parseInt(document.getElementById('jml').value)||0:1;
+  const max=info.maks||40; if(n>max)n=max;
+  const box=document.getElementById('kotak'), old=[...document.querySelectorAll('.nm')].map(e=>e.value);
+  let h='';
+  for(let i=0;i<n;i++)h+='<div class="f"><label for="n'+i+'">'+(n>1?'Nama peserta '+(i+1):'Nama peserta')+'</label><input type="text" id="n'+i+'" class="nm" value="'+esc(old[i]||'')+'"></div>';
+  box.innerHTML=h;
+}
+function ambil(){
+  return {sd:document.getElementById('sd').value.trim(),jenis:jenis(),
+    names:[...document.querySelectorAll('.nm')].map(e=>e.value.trim()),
+    wa:document.getElementById('wa').value.trim(),email:document.getElementById('email').value.trim()};
+}
+function periksa(){
+  const err=document.getElementById('err'); err.innerHTML='';
+  const d=ambil(); let m='';
+  if(!d.sd)m='Asal SD wajib diisi.';
+  else if(jenis()==='Kolektif'&&!d.names.length)m='Isi jumlah anak yang didaftarkan.';
+  else if(d.names.some(n=>!n))m='Semua kotak nama harus diisi.';
+  else if(d.wa.replace(/\D/g,'').length<10)m='Nomor WA belum benar.';
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))m='Email belum benar.';
+  if(m){err.innerHTML='<div class="err">'+esc(m)+'</div>';return}
+  document.getElementById('err2').innerHTML='';
+  document.getElementById('ringkas').innerHTML=
+    '<dl><dt>Asal SD</dt><dd>'+esc(d.sd)+'</dd>'+
+    '<dt>Jenis pendaftaran</dt><dd>'+esc(d.jenis)+' ('+d.names.length+' peserta)</dd>'+
+    '<dt>Nama peserta</dt><dd><ol>'+d.names.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ol></dd>'+
+    '<dt>Nomor WA</dt><dd>'+esc(d.wa)+'</dd>'+
+    '<dt>Email (tujuan kartu peserta)</dt><dd>'+esc(d.email)+'</dd></dl>';
+  show('v-konfirm');
+}
+function kirim(){
+  const err=document.getElementById('err2'); err.innerHTML='';
+  const b=document.getElementById('btn-kirim'); b.disabled=true; b.textContent='Memproses...';
+  google.script.run.withSuccessHandler(r=>{
+    b.disabled=false;b.textContent='Kirim Pendaftaran';
+    if(!r.ok){err.innerHTML='<div class="err">'+esc(r.pesan)+'</div>';return}
+    document.getElementById('kode').innerHTML=r.kode!=='-'?'Kode kelompok: <b>'+esc(r.kode)+'</b>':'Pendaftaran mandiri';
+    document.getElementById('hasil').innerHTML=r.peserta.map(p=>'<div class="peserta"><b>'+esc(p.nama)+'</b><br>No. Peserta: '+esc(p.no)+'<br>'+esc(p.ruang)+', Kursi '+esc(p.kursi)+'</div>').join('');
+    document.getElementById('grup-kolektif').classList.toggle('hide',r.peserta.length<2);
+    show('v-done');
+  }).withFailureHandler(e=>{
+    b.disabled=false;b.textContent='Kirim Pendaftaran';
+    err.innerHTML='<div class="err">Terjadi kesalahan. Coba lagi sebentar.</div>';
+  }).daftar(ambil());
+}
+</script>
+</body>
+</html>
